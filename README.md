@@ -1,16 +1,21 @@
-# cfgUP: Efficient Inference for Flow Matching via Unified Path CFG
+## Efficient Inference for Flow Matching via Unified Path CFG
 
-Official PyTorch implementation of **"Efficient Inference for Flow Matching via Unified Path CFG"** (PAKDD 2026, Oral).
+### <a href="https://link.springer.com/chapter/10.1007/978-981-92-1465-5_14"><img src="https://img.shields.io/static/v1?label=Paper&message=Springer&color=white" alt="Paper"></a> <a href="./"><img src="https://img.shields.io/static/v1?label=Code&message=Github&color=white&logo=github" alt="Code"></a> <a href="https://kosuke-ukita.github.io/assets/slides/PAKDD2026.pdf"><img src="https://img.shields.io/static/v1?label=Slides&message=PDF&color=blue" alt="Slides"></a>
 
-[Kosuke Ukita](https://kosuke-ukita.github.io/), Tsuyoshi Okita (Kyushu Institute of Technology)
+**PAKDD 2026 Oral Presentation**<br>
+This repo contains PyTorch model definitions and training/sampling code for our paper presented at PAKDD 2026 as an oral presentation.
 
-[[Paper]](https://link.springer.com/chapter/10.1007/978-981-92-1465-5_14)
+> [**Efficient Inference for Flow Matching via Unified Path CFG**](https://link.springer.com/chapter/10.1007/978-981-92-1465-5_14)<br>
+> Kosuke Ukita, Tsuyoshi Okita
+> <br>Kyushu Institute of Technology<br>
 
-<p align="center"><img src="assets/cfgUP.png" width="80%" alt="Overview of cfgUP"></p>
+Classifier-Free Guidance (CFG) is indispensable for high-fidelity image generation in generative models such as Flow Matching. However, CFG suffers from a severe drawback: it necessitates two forward passes—conditional and unconditional—per step, doubling the inference computational cost. In this paper, we propose CFG with Unified Path (**cfgUP**) to halve this inference cost. Built on the hypothesis that the internal representations of a conditional path contain sufficient information to reconstruct unconditional predictions, we introduce a lightweight adapter—comprising less than 1% of total parameters—attached to a frozen backbone model. This enables the computation of the CFG term within a single forward pass. Evaluations on ImageNet demonstrate that cfgUP effectively doubles inference speed while maintaining generation quality (FID). Furthermore, our method requires no retraining of the backbone model and can be trained efficiently on a single GPU, significantly enhancing the practicality of large-scale generative models.
 
-## Overview
+<img src="./assets/cfgUP.png" alt="Overview of cfgUP" width="100%"/>
 
-Classifier-free guidance (CFG) needs a conditional and an unconditional forward pass at every step, which doubles the inference cost. cfgUP (CFG with Unified Path) estimates the unconditional prediction from the features of the conditional path, so the guided velocity is computed in a single pass:
+## Method
+
+cfgUP estimates the unconditional prediction from the features of the conditional path, so the guided velocity is computed in a single pass:
 
 $$\tilde{v}(x_t, c) = s \cdot F_f(h, c) + (1 - s) \cdot A_\phi(h, c), \qquad h = F_b(x_t, c)$$
 
