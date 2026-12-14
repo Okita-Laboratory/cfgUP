@@ -1,0 +1,13 @@
+torch>=2.5
+torchvision
+numpy
+pillow
+tqdm
+timm
+diffusers
+accelerate
+torchdiffeq
+wandb
+transformers
+sentencepiece
+protobuf
